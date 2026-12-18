@@ -1,114 +1,102 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101F35">
-  <title>ZAPLY — Conecte-se</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Arial, sans-serif;
-      background: #F5F2EA;
-      color: #101F35;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
-    }
-    .app {
-      width: 100%;
-      max-width: 390px;
-      text-align: center;
-    }
-    .logo {
-      font-size: 42px;
-      font-weight: 900;
-      letter-spacing: 5px;
-      margin-bottom: 12px;
-    }
-    .logo span { color: #16BFD0; }
-    .tagline {
-      color: #687486;
-      font-size: 14px;
-      margin-bottom: 42px;
-    }
-    .card {
-      background: #fff;
-      padding: 30px 22px;
-      border-radius: 24px;
-      box-shadow: 0 12px 35px #101F3512;
-    }
-    h1 { font-size: 25px; margin-bottom: 10px; }
-    .description {
-      color: #78818D;
-      font-size: 14px;
-      line-height: 1.5;
-      margin-bottom: 25px;
-    }
-    input {
-      width: 100%;
-      padding: 16px;
-      border: 1px solid #E1E5E9;
-      border-radius: 12px;
-      margin-bottom: 13px;
-      font-size: 15px;
-      outline-color: #16BFD0;
-    }
-    button {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 12px;
-      background: #101F35;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .register {
-      margin-top: 20px;
-      color: #687486;
-      font-size: 14px;
-    }
-    .register strong { color: #0AAFC2; }
-    .notice {
-      margin-top: 22px;
-      font-size: 11px;
-      color: #89919B;
-      line-height: 1.5;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAPLY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f2eb;color:#14243b;font-family:Arial,sans-serif}
+header{text-align:center;padding:30px 15px}
+.logo{font-size:38px;font-weight:900;letter-spacing:5px}
+.logo span{color:#16b8d0}
+header p{color:#647080}
+main{max-width:430px;margin:10px auto;padding:25px}
+.card{background:white;padding:25px;border-radius:22px;box-shadow:0 8px 30px #14243b12}
+h2{margin-top:0}
+input,button{width:100%;padding:15px;margin:8px 0;border-radius:12px;font-size:15px}
+input{border:1px solid #d9dfe5;background:#fafafa}
+button{border:0;background:#14243b;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#e6f8fa;color:#14243b}
+.small{text-align:center;font-size:13px;color:#687586}
+a{color:#079bb7;cursor:pointer}
+.hidden{display:none}
+.avatar{width:90px;height:90px;border-radius:50%;background:#e6f8fa;display:grid;place-items:center;font-size:38px;margin:15px auto}
+footer{text-align:center;font-size:12px;color:#77808c;padding:20px}
+</style>
 </head>
 <body>
-  <main class="app">
-    <div class="logo">ZAP<span>LY</span></div>
-    <p class="tagline">Conecte-se. Converse. Viva o momento.</p>
+<header>
+<div class="logo">ZAP<span>LY</span></div>
+<p>Conecte-se. Converse. Viva o momento.</p>
+</header>
+<main>
+<section class="card" id="login">
+<h2>Bem-vindo ao ZAPLY</h2>
+<p>Entre para se conectar.</p>
+<input id="emailLogin" type="email" placeholder="Seu e-mail">
+<input id="senhaLogin" type="password" placeholder="Sua senha">
+<button onclick="entrar()">Entrar</button>
+<p class="small">Ainda não tem conta? <a onclick="mostrarCadastro()">Criar conta</a></p>
+</section>
 
-    <section class="card">
-      <h1>Bem-vindo ao ZAPLY</h1>
-      <p class="description">
-        Um novo espaço para conhecer pessoas e criar conexões.
-      </p>
+<section class="card hidden" id="cadastro">
+<h2>Crie sua conta</h2>
+<input id="nome" placeholder="Seu nome">
+<input id="usuario" placeholder="Nome de usuário">
+<input id="email" type="email" placeholder="Seu e-mail">
+<input id="senha" type="password" placeholder="Crie uma senha">
+<label>Data de nascimento</label>
+<input id="nascimento" type="date">
+<button onclick="cadastrar()">Criar minha conta</button>
+<p class="small"><a onclick="mostrarLogin()">Voltar para entrar</a></p>
+</section>
 
-      <input type="email" placeholder="Seu e-mail">
-      <input type="password" placeholder="Sua senha">
+<section class="card hidden" id="perfil">
+<h2>Seu perfil ZAPLY</h2>
+<div class="avatar">👤</div>
+<h2 id="nomePerfil" style="text-align:center"></h2>
+<p id="usuarioPerfil" class="small"></p>
+<p class="small">Seu espaço para se conectar com o mundo.</p>
+<button class="secondary" onclick="sair()">Sair da demonstração</button>
+</section>
+</main>
+<footer>© 2026 ZAPLY · Plataforma para maiores de 18 anos</footer>
 
-      <button onclick="alert('Em breve: acesso ao ZAPLY!')">
-        Entrar
-      </button>
-
-      <p class="register">
-        Ainda não tem conta? <strong>Cadastre-se</strong>
-      </p>
-    </section>
-
-    <p class="notice">
-      Plataforma destinada exclusivamente a maiores de 18 anos.
-      <br>© 2026 ZAPLY
-    </p>
-  </main>
+<script>
+function mostrarCadastro(){
+login.classList.add('hidden');
+cadastro.classList.remove('hidden');
+}
+function mostrarLogin(){
+cadastro.classList.add('hidden');
+login.classList.remove('hidden');
+}
+function cadastrar(){
+let n=document.getElementById('nome').value.trim();
+let u=document.getElementById('usuario').value.trim();
+let e=document.getElementById('email').value.trim();
+let s=document.getElementById('senha').value;
+let d=document.getElementById('nascimento').value;
+if(!n||!u||!e||!s||!d){alert('Preencha todos os campos.');return;}
+let idade=new Date().getFullYear()-new Date(d).getFullYear();
+let aniversario=new Date(d);
+let hoje=new Date();
+if(new Date(hoje.getFullYear(),aniversario.getMonth(),aniversario.getDate())>hoje)idade--;
+if(idade<18){alert('O ZAPLY é exclusivo para maiores de 18 anos.');return;}
+document.getElementById('nomePerfil').textContent=n;
+document.getElementById('usuarioPerfil').textContent='@'+u;
+cadastro.classList.add('hidden');
+perfil.classList.remove('hidden');
+alert('Cadastro demonstrativo realizado!');
+}
+function entrar(){
+alert('O login real ainda será conectado. Experimente criar uma conta de demonstração!');
+}
+function sair(){
+perfil.classList.add('hidden');
+login.classList.remove('hidden');
+}
+</script>
 </body>
 </html>
-
