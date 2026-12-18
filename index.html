@@ -47,7 +47,25 @@ footer{text-align:center;color:#8993a0;font-size:11px;padding:20px}
 </header>
 
 <main>
-<section id="inicio" class="page active">
+<section id="video" class="page">
+<h2>📹 Vídeo ZAPLY</h2>
+<p class="muted">Prepare-se para uma chamada.</p>
+
+<div class="card" style="background:#14243b;color:white;text-align:center;padding:15px">
+  <video id="cameraVideo" autoplay playsinline muted
+  style="width:100%;height:300px;object-fit:cover;background:#263b55;border-radius:15px"></video>
+  <p id="videoStatus">Câmera desligada</p>
+</div>
+
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+  <button class="cyan" onclick="iniciarCamera()">📹 Ligar câmera</button>
+  <button class="light" onclick="alternarCamera()">🎥 Câmera</button>
+  <button class="light" onclick="alternarMicrofone()">🎙️ Microfone</button>
+  <button style="background:#d93636" onclick="encerrarCamera()">☎ Encerrar</button>
+</div>
+
+<p class="muted">Esta versão testa a câmera e o microfone neste aparelho. Ainda não conecta outra pessoa.</p>
+</section>
 <div class="welcome">
 <p>BEM-VINDO AO ZAPLY</p>
 <h2>Seu mundo. Suas conexões.</h2>
@@ -192,7 +210,56 @@ mostrarMensagens();
 function voltarConversas(){
 document.getElementById('chatArea').classList.add('hidden');
 document.getElementById('listaConversas').classList.remove('hidden');
+}let fluxoCamera = null;
+let cameraLigada = false;
+let microfoneLigado = true;
+
+async function iniciarCamera(){
+try{
+fluxoCamera = await navigator.mediaDevices.getUserMedia({
+video:true,
+audio:true
+});
+document.getElementById('cameraVideo').srcObject = fluxoCamera;
+cameraLigada = true;
+microfoneLigado = true;
+document.getElementById('videoStatus').textContent = 'Câmera e microfone ligados';
+}catch(erro){
+alert('Não foi possível acessar a câmera. Verifique a permissão do Safari.');
 }
+}
+
+function alternarCamera(){
+if(!fluxoCamera){
+alert('Ligue a câmera primeiro.');
+return;
+}
+let faixa = fluxoCamera.getVideoTracks()[0];
+faixa.enabled = !faixa.enabled;
+document.getElementById('videoStatus').textContent =
+faixa.enabled ? 'Câmera ligada' : 'Câmera desligada';
+}
+
+function alternarMicrofone(){
+if(!fluxoCamera){
+alert('Ligue a câmera primeiro.');
+return;
+}
+let faixa = fluxoCamera.getAudioTracks()[0];
+faixa.enabled = !faixa.enabled;
+microfoneLigado = faixa.enabled;
+document.getElementById('videoStatus').textContent =
+faixa.enabled ? 'Microfone ligado' : 'Microfone desligado';
+}
+
+function encerrarCamera(){
+if(fluxoCamera){
+fluxoCamera.getTracks().forEach(faixa=>faixa.stop());
+fluxoCamera=null;
+}
+document.getElementById('cameraVideo').srcObject=null;
+document.getElementById('videoStatus').textContent='Chamada encerrada';
+  }
 </script>
 </body>
 </html>
