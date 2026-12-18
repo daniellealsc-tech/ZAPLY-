@@ -3,131 +3,195 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZAPLY - Conecte-se</title>
+<title>ZAPLY</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f2eb;color:#14243b;font-family:Arial,sans-serif;padding-bottom:85px}
-header{background:#14243b;color:white;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+body{margin:0;background:#f5f2eb;color:#14243b;font-family:Arial,sans-serif;padding-bottom:80px}
+header{background:#14243b;color:white;padding:18px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:27px;font-weight:900;letter-spacing:3px}
 .logo span{color:#20c2d7}
-.coins{background:#263b55;border-radius:20px;padding:9px 12px;font-size:13px}
-main{max-width:550px;margin:auto;padding:18px}
+main{max-width:550px;margin:auto;padding:17px}
 h2{font-size:22px}
-.muted{color:#718094;font-size:14px}
-.card{background:white;border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 5px 20px #14243b0d}
-.person{display:flex;align-items:center;gap:13px}
-.avatar{width:55px;height:55px;border-radius:50%;background:#e3f5f7;display:grid;place-items:center;font-size:27px;flex-shrink:0}
-.person-info{flex:1}
-.person-info strong{display:block}
-button{border:0;border-radius:12px;padding:11px 15px;background:#14243b;color:white;font-weight:bold;cursor:pointer}
+.muted{color:#718094;font-size:13px}
+.card{background:white;border-radius:17px;padding:16px;margin:12px 0}
+.person{display:flex;align-items:center;gap:12px}
+.avatar{width:52px;height:52px;border-radius:50%;background:#e3f5f7;display:grid;place-items:center;font-size:25px}
+.info{flex:1}
+.info strong{display:block}
+button{border:0;border-radius:11px;padding:12px;background:#14243b;color:white;font-weight:bold}
 button.cyan{background:#16b8d0;color:#10243a}
 button.light{background:#e7f7f9;color:#14243b}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e5e5e5;display:flex;justify-content:space-around;padding:10px 2px;z-index:5}
-nav button{background:transparent;color:#718094;padding:8px 5px;font-size:12px;flex:1}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:9px 2px}
+nav button{background:transparent;color:#718094;flex:1;padding:7px 2px;font-size:12px}
 nav button.active{color:#08a9c2}
-nav span{display:block;font-size:21px;margin-bottom:4px}
+nav span{display:block;font-size:21px;margin-bottom:3px}
 .page{display:none}
 .page.active{display:block}
-input{width:100%;padding:14px;margin:8px 0;border:1px solid #d9dfe5;border-radius:11px}
-.hidden{display:none}
-.welcome{background:#14243b;color:white;border-radius:20px;padding:23px;margin-bottom:20px}
-.welcome h2{font-size:25px}
+.welcome{background:#14243b;color:white;border-radius:18px;padding:20px}
 .room{display:flex;justify-content:space-between;align-items:center}
+#chatBox{height:55vh;min-height:300px;overflow-y:auto;background:#f0eee9;border-radius:15px;padding:12px;margin:12px 0}
+.bubble{max-width:82%;padding:11px 13px;border-radius:15px;margin:9px 0;overflow-wrap:anywhere}
+.mine{background:#d9f5f7;margin-left:auto;border-bottom-right-radius:4px}
+.theirs{background:white;margin-right:auto;border-bottom-left-radius:4px}
+.bubble small{display:block;color:#77808a;font-size:10px;margin-top:5px;text-align:right}
+.send{display:flex;gap:7px}
+.send input{min-width:0;flex:1;border:1px solid #ddd;border-radius:12px;padding:13px;font-size:15px}
+.hidden{display:none}
 footer{text-align:center;color:#8993a0;font-size:11px;padding:20px}
 </style>
 </head>
 <body>
-
 <header>
 <div class="logo">ZAP<span>LY</span></div>
-<div class="coins">🪙 100 moedas</div>
+<div>🪙 100 moedas</div>
 </header>
 
 <main>
 <section id="inicio" class="page active">
 <div class="welcome">
-<p>SEJA BEM-VINDO AO ZAPLY</p>
+<p>BEM-VINDO AO ZAPLY</p>
 <h2>Seu mundo. Suas conexões.</h2>
 <p>Descubra pessoas e viva novas experiências.</p>
 </div>
 <h2>Descobrir pessoas</h2>
-<p class="muted">Conheça pessoas e faça novas conexões.</p>
-
 <div class="card person">
 <div class="avatar">👨🏻</div>
-<div class="person-info"><strong>Lucas</strong><small class="muted">@lucas_21 · Disponível</small></div>
-<button onclick="conversar('Lucas')">Conversar</button>
+<div class="info"><strong>Lucas</strong><small class="muted">@lucas_21</small></div>
+<button onclick="abrirChat('Lucas','👨🏻')">Conversar</button>
 </div>
 <div class="card person">
 <div class="avatar">👩🏻</div>
-<div class="person-info"><strong>Mariana</strong><small class="muted">@mariana · Disponível</small></div>
-<button onclick="conversar('Mariana')">Conversar</button>
+<div class="info"><strong>Mariana</strong><small class="muted">@mariana</small></div>
+<button onclick="abrirChat('Mariana','👩🏻')">Conversar</button>
 </div>
 <div class="card person">
 <div class="avatar">👨🏽</div>
-<div class="person-info"><strong>Gabriel</strong><small class="muted">@gabriel · Disponível</small></div>
-<button onclick="conversar('Gabriel')">Conversar</button>
+<div class="info"><strong>Gabriel</strong><small class="muted">@gabriel</small></div>
+<button onclick="abrirChat('Gabriel','👨🏽')">Conversar</button>
 </div>
 </section>
 
 <section id="conversas" class="page">
-<h2>Conversas</h2>
-<p class="muted">Suas conexões em um só lugar.</p>
-<div class="card">
-<p>💬 Ainda não há conversas reais.</p>
-<p class="muted">Quando o sistema de mensagens for conectado, suas conversas aparecerão aqui.</p>
+<div id="listaConversas">
+<h2>Minhas conversas</h2>
+<p class="muted">Escolha alguém para conversar.</p>
+<div id="contatos">
+<div class="card person" onclick="abrirChat('Lucas','👨🏻')">
+<div class="avatar">👨🏻</div><div class="info"><strong>Lucas</strong><small class="muted">Abrir conversa</small></div>
+</div>
+<div class="card person" onclick="abrirChat('Mariana','👩🏻')">
+<div class="avatar">👩🏻</div><div class="info"><strong>Mariana</strong><small class="muted">Abrir conversa</small></div>
+</div>
+<div class="card person" onclick="abrirChat('Gabriel','👨🏽')">
+<div class="avatar">👨🏽</div><div class="info"><strong>Gabriel</strong><small class="muted">Abrir conversa</small></div>
+</div>
+</div>
+</div>
+
+<div id="chatArea" class="hidden">
+<button class="light" onclick="voltarConversas()">← Voltar</button>
+<div class="person" style="margin-top:15px">
+<div class="avatar" id="chatAvatar">👤</div>
+<div class="info"><strong id="chatNome">Contato</strong><small class="muted">Conversa demonstrativa</small></div>
+</div>
+<div id="chatBox"></div>
+<form class="send" onsubmit="enviarMensagem(event)">
+<input id="mensagem" placeholder="Digite sua mensagem..." autocomplete="off">
+<button class="cyan" type="submit">Enviar</button>
+</form>
 </div>
 </section>
 
 <section id="salas" class="page">
 <h2>Salas ao vivo</h2>
 <p class="muted">Conheça pessoas em grupos de conversa.</p>
-<div class="card room">
-<div><strong>🎙️ Bate-papo livre</strong><p class="muted">Sala demonstrativa</p></div>
-<button onclick="alert('As salas serão ativadas em uma próxima atualização!')">Entrar</button>
-</div>
-<div class="card room">
-<div><strong>🌎 Novas amizades</strong><p class="muted">Sala demonstrativa</p></div>
-<button onclick="alert('As salas serão ativadas em uma próxima atualização!')">Entrar</button>
-</div>
+<div class="card room"><div><strong>🎙️ Bate-papo livre</strong><p class="muted">Sala demonstrativa</p></div><button onclick="alert('Salas em desenvolvimento!')">Entrar</button></div>
+<div class="card room"><div><strong>🌎 Novas amizades</strong><p class="muted">Sala demonstrativa</p></div><button onclick="alert('Salas em desenvolvimento!')">Entrar</button></div>
 </section>
 
 <section id="perfil" class="page">
 <h2>Meu perfil</h2>
 <div class="card" style="text-align:center">
 <div class="avatar" style="margin:auto;width:85px;height:85px">👤</div>
-<h2 id="nomePerfil">Visitante</h2>
-<p class="muted" id="usuarioPerfil">@usuario</p>
+<h2>Meu perfil ZAPLY</h2>
+<p class="muted">Seu espaço para se conectar com o mundo.</p>
 <p>🪙 100 moedas demonstrativas</p>
-<button class="light" onclick="alert('A edição de perfil será implementada depois!')">Editar perfil</button>
 </div>
 </section>
 </main>
 
 <nav>
-<button class="active" onclick="abrir('inicio',this)"><span>⌂</span>Início</button>
-<button onclick="abrir('conversas',this)"><span>💬</span>Conversas</button>
-<button onclick="abrir('salas',this)"><span>🎙️</span>Salas</button>
-<button onclick="abrir('perfil',this)"><span>👤</span>Perfil</button>
+<button class="active" onclick="abrirPagina('inicio',this)"><span>⌂</span>Início</button>
+<button onclick="abrirPagina('conversas',this)"><span>💬</span>Conversas</button>
+<button onclick="abrirPagina('salas',this)"><span>🎙️</span>Salas</button>
+<button onclick="abrirPagina('perfil',this)"><span>👤</span>Perfil</button>
 </nav>
 
 <footer>© 2026 ZAPLY · Conecte-se. Converse. Viva o momento.</footer>
 
 <script>
-function abrir(pagina,botao){
+let contatoAtual='';
+let historico=JSON.parse(localStorage.getItem('zaplyMensagens')||'{}');
+
+function abrirPagina(id,botao){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(pagina).classList.add('active');
+document.getElementById(id).classList.add('active');
 document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
 botao.classList.add('active');
+document.getElementById('listaConversas').classList.remove('hidden');
+document.getElementById('chatArea').classList.add('hidden');
 window.scrollTo(0,0);
 }
-function conversar(nome){
-alert('Você escolheu conversar com '+nome+'. O sistema de mensagens será conectado em uma próxima etapa!');
+
+function abrirChat(nome,emoji){
+contatoAtual=nome;
+document.getElementById('chatNome').textContent=nome;
+document.getElementById('chatAvatar').textContent=emoji;
+document.getElementById('listaConversas').classList.add('hidden');
+document.getElementById('chatArea').classList.remove('hidden');
+mostrarMensagens();
+document.getElementById('conversas').classList.add('active');
+document.querySelectorAll('.page').forEach(p=>{
+if(p.id!=='conversas')p.classList.remove('active');
+});
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+document.querySelectorAll('nav button')[1].classList.add('active');
 }
-const dados=JSON.parse(localStorage.getItem('zaplyPerfil')||'null');
-if(dados){
-document.getElementById('nomePerfil').textContent=dados.nome;
-document.getElementById('usuarioPerfil').textContent='@'+dados.usuario;
+
+function mostrarMensagens(){
+let box=document.getElementById('chatBox');
+box.innerHTML='';
+(historico[contatoAtual]||[]).forEach(m=>{
+let div=document.createElement('div');
+div.className='bubble '+(m.tipo==='minha'?'mine':'theirs');
+div.textContent=m.texto;
+let hora=document.createElement('small');
+hora.textContent=m.hora;
+div.appendChild(hora);
+box.appendChild(div);
+});
+box.scrollTop=box.scrollHeight;
+}
+
+function enviarMensagem(event){
+event.preventDefault();
+let campo=document.getElementById('mensagem');
+let texto=campo.value.trim();
+if(!texto)return;
+if(!historico[contatoAtual])historico[contatoAtual]=[];
+historico[contatoAtual].push({
+texto:texto,
+tipo:'minha',
+hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})
+});
+localStorage.setItem('zaplyMensagens',JSON.stringify(historico));
+campo.value='';
+mostrarMensagens();
+}
+
+function voltarConversas(){
+document.getElementById('chatArea').classList.add('hidden');
+document.getElementById('listaConversas').classList.remove('hidden');
 }
 </script>
 </body>
