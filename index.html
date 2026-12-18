@@ -2,100 +2,132 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZAPLY</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZAPLY - Conecte-se</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f2eb;color:#14243b;font-family:Arial,sans-serif}
-header{text-align:center;padding:30px 15px}
-.logo{font-size:38px;font-weight:900;letter-spacing:5px}
-.logo span{color:#16b8d0}
-header p{color:#647080}
-main{max-width:430px;margin:10px auto;padding:25px}
-.card{background:white;padding:25px;border-radius:22px;box-shadow:0 8px 30px #14243b12}
-h2{margin-top:0}
-input,button{width:100%;padding:15px;margin:8px 0;border-radius:12px;font-size:15px}
-input{border:1px solid #d9dfe5;background:#fafafa}
-button{border:0;background:#14243b;color:white;font-weight:bold;cursor:pointer}
-button.secondary{background:#e6f8fa;color:#14243b}
-.small{text-align:center;font-size:13px;color:#687586}
-a{color:#079bb7;cursor:pointer}
+body{margin:0;background:#f5f2eb;color:#14243b;font-family:Arial,sans-serif;padding-bottom:85px}
+header{background:#14243b;color:white;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px}
+.logo span{color:#20c2d7}
+.coins{background:#263b55;border-radius:20px;padding:9px 12px;font-size:13px}
+main{max-width:550px;margin:auto;padding:18px}
+h2{font-size:22px}
+.muted{color:#718094;font-size:14px}
+.card{background:white;border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 5px 20px #14243b0d}
+.person{display:flex;align-items:center;gap:13px}
+.avatar{width:55px;height:55px;border-radius:50%;background:#e3f5f7;display:grid;place-items:center;font-size:27px;flex-shrink:0}
+.person-info{flex:1}
+.person-info strong{display:block}
+button{border:0;border-radius:12px;padding:11px 15px;background:#14243b;color:white;font-weight:bold;cursor:pointer}
+button.cyan{background:#16b8d0;color:#10243a}
+button.light{background:#e7f7f9;color:#14243b}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e5e5e5;display:flex;justify-content:space-around;padding:10px 2px;z-index:5}
+nav button{background:transparent;color:#718094;padding:8px 5px;font-size:12px;flex:1}
+nav button.active{color:#08a9c2}
+nav span{display:block;font-size:21px;margin-bottom:4px}
+.page{display:none}
+.page.active{display:block}
+input{width:100%;padding:14px;margin:8px 0;border:1px solid #d9dfe5;border-radius:11px}
 .hidden{display:none}
-.avatar{width:90px;height:90px;border-radius:50%;background:#e6f8fa;display:grid;place-items:center;font-size:38px;margin:15px auto}
-footer{text-align:center;font-size:12px;color:#77808c;padding:20px}
+.welcome{background:#14243b;color:white;border-radius:20px;padding:23px;margin-bottom:20px}
+.welcome h2{font-size:25px}
+.room{display:flex;justify-content:space-between;align-items:center}
+footer{text-align:center;color:#8993a0;font-size:11px;padding:20px}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">ZAP<span>LY</span></div>
-<p>Conecte-se. Converse. Viva o momento.</p>
+<div class="coins">🪙 100 moedas</div>
 </header>
+
 <main>
-<section class="card" id="login">
-<h2>Bem-vindo ao ZAPLY</h2>
-<p>Entre para se conectar.</p>
-<input id="emailLogin" type="email" placeholder="Seu e-mail">
-<input id="senhaLogin" type="password" placeholder="Sua senha">
-<button onclick="entrar()">Entrar</button>
-<p class="small">Ainda não tem conta? <a onclick="mostrarCadastro()">Criar conta</a></p>
+<section id="inicio" class="page active">
+<div class="welcome">
+<p>SEJA BEM-VINDO AO ZAPLY</p>
+<h2>Seu mundo. Suas conexões.</h2>
+<p>Descubra pessoas e viva novas experiências.</p>
+</div>
+<h2>Descobrir pessoas</h2>
+<p class="muted">Conheça pessoas e faça novas conexões.</p>
+
+<div class="card person">
+<div class="avatar">👨🏻</div>
+<div class="person-info"><strong>Lucas</strong><small class="muted">@lucas_21 · Disponível</small></div>
+<button onclick="conversar('Lucas')">Conversar</button>
+</div>
+<div class="card person">
+<div class="avatar">👩🏻</div>
+<div class="person-info"><strong>Mariana</strong><small class="muted">@mariana · Disponível</small></div>
+<button onclick="conversar('Mariana')">Conversar</button>
+</div>
+<div class="card person">
+<div class="avatar">👨🏽</div>
+<div class="person-info"><strong>Gabriel</strong><small class="muted">@gabriel · Disponível</small></div>
+<button onclick="conversar('Gabriel')">Conversar</button>
+</div>
 </section>
 
-<section class="card hidden" id="cadastro">
-<h2>Crie sua conta</h2>
-<input id="nome" placeholder="Seu nome">
-<input id="usuario" placeholder="Nome de usuário">
-<input id="email" type="email" placeholder="Seu e-mail">
-<input id="senha" type="password" placeholder="Crie uma senha">
-<label>Data de nascimento</label>
-<input id="nascimento" type="date">
-<button onclick="cadastrar()">Criar minha conta</button>
-<p class="small"><a onclick="mostrarLogin()">Voltar para entrar</a></p>
+<section id="conversas" class="page">
+<h2>Conversas</h2>
+<p class="muted">Suas conexões em um só lugar.</p>
+<div class="card">
+<p>💬 Ainda não há conversas reais.</p>
+<p class="muted">Quando o sistema de mensagens for conectado, suas conversas aparecerão aqui.</p>
+</div>
 </section>
 
-<section class="card hidden" id="perfil">
-<h2>Seu perfil ZAPLY</h2>
-<div class="avatar">👤</div>
-<h2 id="nomePerfil" style="text-align:center"></h2>
-<p id="usuarioPerfil" class="small"></p>
-<p class="small">Seu espaço para se conectar com o mundo.</p>
-<button class="secondary" onclick="sair()">Sair da demonstração</button>
+<section id="salas" class="page">
+<h2>Salas ao vivo</h2>
+<p class="muted">Conheça pessoas em grupos de conversa.</p>
+<div class="card room">
+<div><strong>🎙️ Bate-papo livre</strong><p class="muted">Sala demonstrativa</p></div>
+<button onclick="alert('As salas serão ativadas em uma próxima atualização!')">Entrar</button>
+</div>
+<div class="card room">
+<div><strong>🌎 Novas amizades</strong><p class="muted">Sala demonstrativa</p></div>
+<button onclick="alert('As salas serão ativadas em uma próxima atualização!')">Entrar</button>
+</div>
+</section>
+
+<section id="perfil" class="page">
+<h2>Meu perfil</h2>
+<div class="card" style="text-align:center">
+<div class="avatar" style="margin:auto;width:85px;height:85px">👤</div>
+<h2 id="nomePerfil">Visitante</h2>
+<p class="muted" id="usuarioPerfil">@usuario</p>
+<p>🪙 100 moedas demonstrativas</p>
+<button class="light" onclick="alert('A edição de perfil será implementada depois!')">Editar perfil</button>
+</div>
 </section>
 </main>
-<footer>© 2026 ZAPLY · Plataforma para maiores de 18 anos</footer>
+
+<nav>
+<button class="active" onclick="abrir('inicio',this)"><span>⌂</span>Início</button>
+<button onclick="abrir('conversas',this)"><span>💬</span>Conversas</button>
+<button onclick="abrir('salas',this)"><span>🎙️</span>Salas</button>
+<button onclick="abrir('perfil',this)"><span>👤</span>Perfil</button>
+</nav>
+
+<footer>© 2026 ZAPLY · Conecte-se. Converse. Viva o momento.</footer>
 
 <script>
-function mostrarCadastro(){
-login.classList.add('hidden');
-cadastro.classList.remove('hidden');
+function abrir(pagina,botao){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(pagina).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+botao.classList.add('active');
+window.scrollTo(0,0);
 }
-function mostrarLogin(){
-cadastro.classList.add('hidden');
-login.classList.remove('hidden');
+function conversar(nome){
+alert('Você escolheu conversar com '+nome+'. O sistema de mensagens será conectado em uma próxima etapa!');
 }
-function cadastrar(){
-let n=document.getElementById('nome').value.trim();
-let u=document.getElementById('usuario').value.trim();
-let e=document.getElementById('email').value.trim();
-let s=document.getElementById('senha').value;
-let d=document.getElementById('nascimento').value;
-if(!n||!u||!e||!s||!d){alert('Preencha todos os campos.');return;}
-let idade=new Date().getFullYear()-new Date(d).getFullYear();
-let aniversario=new Date(d);
-let hoje=new Date();
-if(new Date(hoje.getFullYear(),aniversario.getMonth(),aniversario.getDate())>hoje)idade--;
-if(idade<18){alert('O ZAPLY é exclusivo para maiores de 18 anos.');return;}
-document.getElementById('nomePerfil').textContent=n;
-document.getElementById('usuarioPerfil').textContent='@'+u;
-cadastro.classList.add('hidden');
-perfil.classList.remove('hidden');
-alert('Cadastro demonstrativo realizado!');
-}
-function entrar(){
-alert('O login real ainda será conectado. Experimente criar uma conta de demonstração!');
-}
-function sair(){
-perfil.classList.add('hidden');
-login.classList.remove('hidden');
+const dados=JSON.parse(localStorage.getItem('zaplyPerfil')||'null');
+if(dados){
+document.getElementById('nomePerfil').textContent=dados.nome;
+document.getElementById('usuarioPerfil').textContent='@'+dados.usuario;
 }
 </script>
 </body>
